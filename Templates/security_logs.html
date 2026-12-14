@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSecure | Security Logs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">◆ FinSecure</div>
+        <a href="/dashboard">▦ Dashboard</a>
+        <a href="/transactions">⇄ Transactions</a>
+        <a href="/security-logs" class="active">♢ Security Logs</a>
+        <a href="/logout">↪ Logout</a>
+    </aside>
+
+    <main class="main">
+        <h1>Security Activity Logs</h1>
+        <p class="subtitle">Monitor transaction verification events</p>
+
+        <section class="panel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Event</th>
+                        <th>Details</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.transaction_id }}</td>
+                        <td>{{ log.event }}</td>
+                        <td>{{ log.details }}</td>
+                        <td>{{ log.created_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4">No security events recorded.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

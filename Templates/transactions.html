@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSecure | Transactions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">◆ FinSecure</div>
+        <a href="/dashboard">▦ Dashboard</a>
+        <a href="/transactions" class="active">⇄ Transactions</a>
+        <a href="/security-logs">♢ Security Logs</a>
+        <a href="/logout">↪ Logout</a>
+    </aside>
+
+    <main class="main">
+        <h1>Transaction Management</h1>
+        <p class="subtitle">Submit and verify financial transactions</p>
+
+        <section class="panel">
+            <h2>New Transaction</h2>
+
+            <form method="POST">
+                <label>Transaction ID</label>
+                <input name="transaction_id" placeholder="TXN123456" required>
+
+                <label>Account Reference (8–20 digits)</label>
+                <input name="account" placeholder="12345678" required>
+
+                <label>Transaction Amount (₹)</label>
+                <input type="number" name="amount" step="0.01"
+                       min="0.01" max="1000000" placeholder="5000" required>
+
+                <button type="submit">Verify Transaction</button>
+            </form>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash">{{ category|upper }}: {{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+        </section>
+
+        <section class="panel">
+            <h2>Transaction History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Account</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in records %}
+                    <tr>
+                        <td>{{ item.transaction_id }}</td>
+                        <td>{{ item.account }}</td>
+                        <td>₹{{ "%.2f"|format(item.amount) }}</td>
+                        <td>{{ item.status }}</td>
+                        <td>{{ item.reason }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5">No records found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+</body>
+</html>

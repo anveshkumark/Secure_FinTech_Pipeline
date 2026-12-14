@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinSecure | Security Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">◆ FinSecure</div>
+
+        <a href="/dashboard" class="active">▦ Dashboard</a>
+        <a href="/transactions">⇄ Transactions</a>
+        <a href="/security-logs">♢ Security Logs</a>
+        <a href="/logout">↪ Logout</a>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Security Overview</h1>
+                <p class="subtitle">
+                    Financial Transaction Monitoring System
+                </p>
+            </div>
+
+            <span class="blue">● System Active</span>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Transactions</p>
+                <h2 class="blue">{{ total }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Approved Transactions</p>
+                <h2 class="green">{{ approved }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Rejected Transactions</p>
+                <h2 class="red">{{ rejected }}</h2>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="panel">
+
+            <h2>Transaction Analytics</h2>
+
+            <p class="subtitle">
+                Approved and rejected transactions - Last 7 days
+            </p>
+
+            <div style="height:320px; margin-top:25px;">
+
+                <canvas id="transactionChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT TRANSACTIONS -->
+        <section class="panel">
+
+            <h2>Recent Transactions</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Account</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in recent %}
+
+                    <tr>
+
+                        <td>{{ item.transaction_id }}</td>
+
+                        <td>{{ item.account }}</td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(item.amount) }}
+                        </td>
+
+                        <td>
+                            <span class="status {{ item.status|lower }}">
+                                {{ item.status }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            No transactions available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- CHART CONFIGURATION -->
+<script>
+
+const labels = {{ chart_labels | tojson }};
+const approvedData = {{ chart_approved | tojson }};
+const rejectedData = {{ chart_rejected | tojson }};
+
+const ctx = document.getElementById('transactionChart');
+
+new Chart(ctx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: labels,
+
+        datasets: [
+
+            {
+                label: 'Approved',
+                data: approvedData,
+                borderColor: '#32d69a',
+                backgroundColor: 'rgba(50,214,154,0.12)',
+                fill: true,
+                tension: 0.4
+            },
+
+            {
+                label: 'Rejected',
+                data: rejectedData,
+                borderColor: '#ff6376',
+                backgroundColor: 'rgba(255,99,118,0.10)',
+                fill: true,
+                tension: 0.4
+            }
+
+        ]
+
+    },
+
+    options: {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                labels: {
+                    color: '#dce7f5'
+                }
+            }
+
+        },
+
+        scales: {
+
+            x: {
+                ticks: {
+                    color: '#91a3bd'
+                },
+                grid: {
+                    color: '#263956'
+                }
+            },
+
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    color: '#91a3bd',
+                    precision: 0
+                },
+                grid: {
+                    color: '#263956'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

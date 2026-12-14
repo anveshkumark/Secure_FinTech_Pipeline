@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSecure | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div style="max-width:420px;margin:100px auto;padding:35px;background:#111e34;border:1px solid #263956;border-radius:16px;">
+    <h1 class="blue">◆ FinSecure</h1>
+    <p class="subtitle">Secure Financial Access</p>
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <button type="submit" style="width:100%">Sign In</button>
+    </form>
+
+    <p class="subtitle" style="margin-top:25px;text-align:center">
+        FinSecure Transaction Verification Platform
+    </p>
+</div>
+</body>
+</html>
